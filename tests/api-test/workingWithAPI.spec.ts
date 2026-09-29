@@ -38,8 +38,8 @@ test.skip("has title", async ({ page }) => {
 test('create article', async({page, request})=>{
 
   // await page.getByText('Sign in').click()
-  // await page.getByRole('textbox', {name:"Email"}).fill('abhirambalajinithya@gmail.com')
-  // await page.getByRole('textbox', {name: 'Password'}).fill('welcome123')
+  // await page.getByRole('textbox', {name:"Email"}).fill(process.env.CONDUIT_EMAIL!)
+  // await page.getByRole('textbox', {name: 'Password'}).fill(process.env.CONDUIT_PASSWORD!)
   // await page.getByRole('button').click()
 
   await page.getByText('New Article').click()
@@ -59,7 +59,7 @@ test('create article', async({page, request})=>{
 
   const response = await request.post('https://conduit-api.bondaracademy.com/api/users/login',{
     data:{
-      "user":{"email":"abhirambalajinithya@gmail.com", "password":"welcome123"}
+      "user":{"email":process.env.CONDUIT_EMAIL, "password":process.env.CONDUIT_PASSWORD}
     }
   })
 
@@ -80,8 +80,8 @@ test('create article', async({page, request})=>{
 test('create article 1', async({page, request})=>{
 
   // await page.getByText('Sign in').click()
-  // await page.getByRole('textbox', {name:"Email"}).fill('abhirambalajinithya@gmail.com')
-  // await page.getByRole('textbox', {name: 'Password'}).fill('welcome123')
+  // await page.getByRole('textbox', {name:"Email"}).fill(process.env.CONDUIT_EMAIL!)
+  // await page.getByRole('textbox', {name: 'Password'}).fill(process.env.CONDUIT_PASSWORD!)
   // await page.getByRole('button').click()
 
   await page.getByText('New Article').click()
@@ -102,7 +102,7 @@ test('create article 1', async({page, request})=>{
 //   const response = await request.post('https://conduit-api.bondaracademy.com/api/users/login',
 //   //   {
 //   //   data:{
-//   //     "user":{"email":"abhirambalajinithya@gmail.com", "password":"welcome123"}
+//   //     "user":{"email":process.env.CONDUIT_EMAIL, "password":process.env.CONDUIT_PASSWORD}
 //   //   }
 //   // }
 // )

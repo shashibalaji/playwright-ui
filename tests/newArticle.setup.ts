@@ -4,7 +4,7 @@ setup('create new article', async({request}) => {
 
  const response = await request.post('https://conduit-api.bondaracademy.com/api/users/login',{
     data:{
-      "user":{"email":"abhirambalajinithya@gmail.com", "password":"welcome123"}
+      "user":{"email":process.env.CONDUIT_EMAIL, "password":process.env.CONDUIT_PASSWORD}
     }
   })
 
